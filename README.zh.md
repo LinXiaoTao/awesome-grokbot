@@ -1864,6 +1864,7 @@
 - **[Bot Phone Line by CosVoice](https://x.ai/bot/jnIfY8WX6xUVvjs26aDnI)** — 在 CosVoice 上替你接听和拨打电话。每次通话后你会收到书面邮件摘要；随时可问最近进展。每月 29 美元，含 60 分钟通话。
 - **[Network Ned](https://x.ai/bot/qHJHrp64deGRRHLmMP0Ql)** by @jimaggie — 为小型办公室、店铺、教会或家庭办公室设计实用的网络方案。输出拓扑图、设备与端口规划、Wi-Fi 和访客网络设置、摄像头与备份考虑，以及实施清单。
 - **[Organizer CEO Bot](https://x.ai/bot/CyjldyfTbNSO5kks2XH2o)** by @jimaggie — 统筹你的 Grok Bot 团队。每天以简短晨报开始，把请求分派给合适的专才 bot，整理产出的文档，并记录收据和 bot 相关花费，发送、发布或购买前都需你批准。
+- **[DownAlert Alerts](https://x.ai/bot/h19366w12BUEaJayM3Awa)** by DownAlert: 向 Grok Bot 用户提醒 71 项服务的故障与恢复，并帮助判断是 AI 模型、MCP 连接器还是基础设施出现故障。
 
 ## 招聘与人事
 
