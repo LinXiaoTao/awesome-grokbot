@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   compress: true,
   poweredByHeader: false,
+  // Next.js 15 streams generateMetadata into <body> for browsers, so a plain
+  // GET closes </head> before <title> / description. Matching every UA restores
+  // blocking metadata and keeps those tags in the initial <head>.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
