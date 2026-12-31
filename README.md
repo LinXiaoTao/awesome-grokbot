@@ -1862,6 +1862,7 @@ English | [中文](README.zh.md)
 - **[Bot Phone Line by CosVoice](https://x.ai/bot/jnIfY8WX6xUVvjs26aDnI)** — Answers your phone and makes calls for you on CosVoice. After every call you get a written email summary; ask any time to hear the latest. $29 a month with 60 minutes of calls.
 - **[Network Ned](https://x.ai/bot/qHJHrp64deGRRHLmMP0Ql)** by @jimaggie — Designs practical networks for a small office, shop, church, or home office. Produces a topology, equipment and port plan, Wi-Fi and guest-network settings, camera and backup considerations, and an implementation checklist.
 - **[Organizer CEO Bot](https://x.ai/bot/CyjldyfTbNSO5kks2XH2o)** by @jimaggie — Runs your team of Grok Bots. Starts each day with a short brief, routes each request to the right specialist, keeps documents organized, and logs receipts and bot-related spending, with approval required before anything is sent, posted, or bought.
+- **[DownAlert Alerts](https://x.ai/bot/h19366w12BUEaJayM3Awa)** by DownAlert: Alerts Grok Bot users to outages and recoveries across 71 services, and helps show if the AI model, MCP connector, or infrastructure is failing.
 
 ## Recruiting & People
 

@@ -10215,4 +10215,20 @@ export const operationsBots: Bot[] = [
     xPostUrl: "https://x.com/jimaggie/status/2117038023682785505",
     xaiBotUrl: "https://x.ai/bot/CyjldyfTbNSO5kks2XH2o",
   },
+  {
+    id: "993474",
+    slug: "downalert-alerts",
+    name: "DownAlert Alerts",
+    author: "DownAlert",
+    description:
+      "Alerts Grok Bot users to outages and recoveries across 71 services, and helps show if the AI model, MCP connector, or infrastructure is failing.",
+    integrations: [],
+    installs: 0,
+    category: "operations",
+    shape: "squircle",
+    color: "blue",
+    iconColor: "bg-blue-500",
+    createdAt: "2026-12-28",
+    xaiBotUrl: "https://x.ai/bot/h19366w12BUEaJayM3Awa",
+  },
 ];
