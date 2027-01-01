@@ -81,7 +81,7 @@
     "privacy": "개인정보 처리방침",
     "terms": "이용약관",
     "about": "소개",
-    "copyright": "© 2025–2026 Awesome Grok Bot. xAI와 무관합니다.",
+    "copyright": "© 2025–{year} Awesome Grok Bot. xAI와 무관합니다.",
     "mitLicensed": "MIT 라이선스",
     "github": "GitHub",
     "explore": "탐색",
