@@ -132,7 +132,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-slate-100 pt-6 text-center text-xs text-slate-400">
-          <p>{t("copyright")}</p>
+          <p>{t("copyright", { year: new Date().getFullYear() })}</p>
         </div>
       </div>
     </footer>
