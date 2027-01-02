@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { computeBotDirectoryStats } from "@/lib/bot-stats";
 import { buildTweetIntentUrl, openTweetIntent } from "@/lib/share-to-x";
-import { cn, SITE_URL } from "@/lib/utils";
+import { cn, localeUrl } from "@/lib/utils";
 import { XIcon } from "./SocialIcons";
 
 type ShareToXVariant = "navbar" | "hero" | "icon";
@@ -25,7 +25,7 @@ export function ShareToXButton({
   const stats = useMemo(() => computeBotDirectoryStats(), []);
 
   const handleClick = () => {
-    const pageUrl = `${SITE_URL}/${locale}`;
+    const pageUrl = localeUrl(locale, "/");
     const tweetText = t("tweetTemplate", {
       total: stats.total,
       official: stats.official,

@@ -128,6 +128,17 @@ export const SITE_URL = RAW_SITE_URL.replace(
 export const LOCALES = ["en", "zh", "ja", "ko", "es", "fr", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
 
+export function localePath(locale: string, path = "/"): string {
+  const normalized = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  if (locale === "en") return normalized || "/";
+  return `/${locale}${normalized}`;
+}
+
+export function localeUrl(locale: string, path = "/"): string {
+  const lp = localePath(locale, path);
+  return lp === "/" ? SITE_URL : `${SITE_URL}${lp}`;
+}
+
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   zh: "中文",

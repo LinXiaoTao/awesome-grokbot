@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocalizedDescription } from "@/lib/localized-description";
-import { SITE_URL, LOCALES, type Locale } from "@/lib/utils";
+import { SITE_URL, LOCALES, localeUrl, type Locale } from "@/lib/utils";
 import type { Bot } from "@/types";
 
 interface PageMetadataOptions {
@@ -40,7 +40,7 @@ export function buildPageMetadata({
   hreflangLocales,
 }: PageMetadataOptions): Metadata {
   const cleanPath = path === "/" ? "" : path;
-  const url = `${SITE_URL}/${locale}${cleanPath}`;
+  const url = localeUrl(locale, cleanPath || "/");
 
   const languageLocales = hreflangLocales?.length
     ? hreflangLocales
@@ -48,9 +48,9 @@ export function buildPageMetadata({
 
   const languages: Record<string, string> = {};
   for (const loc of languageLocales) {
-    languages[loc] = `${SITE_URL}/${loc}${cleanPath}`;
+    languages[loc] = localeUrl(loc, cleanPath || "/");
   }
-  languages["x-default"] = `${SITE_URL}/en${cleanPath}`;
+  languages["x-default"] = localeUrl("en", cleanPath || "/");
 
   const alternateLocales = languageLocales.filter((loc) => loc !== locale);
 
@@ -113,17 +113,18 @@ export function buildDirectoryJsonLd(locale: Locale, botsList?: Bot[]) {
     position: index + 1,
     name: bot.name,
     description: getLocalizedDescription(bot, locale),
-    url: `${SITE_URL}/${locale}/bot/${bot.slug}`,
+    url: localeUrl(locale, `/bot/${bot.slug}`),
   }));
 
+  const homeUrl = localeUrl(locale, "/");
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": `${SITE_URL}/${locale}#website`,
+        "@id": `${homeUrl}#website`,
         name: "Awesome Grok Bot",
-        url: `${SITE_URL}/${locale}`,
+        url: homeUrl,
         inLanguage: locale,
         description:
           "Discover the best Grok Bots for work, coding, research, and everyday tasks.",
@@ -143,7 +144,7 @@ export function buildDirectoryJsonLd(locale: Locale, botsList?: Bot[]) {
         },
         potentialAction: {
           "@type": "SearchAction",
-          target: `${SITE_URL}/${locale}?q={search_term_string}`,
+          target: `${homeUrl}?q={search_term_string}`,
           "query-input": "required name=search_term_string",
         },
       },
@@ -151,7 +152,7 @@ export function buildDirectoryJsonLd(locale: Locale, botsList?: Bot[]) {
         ? [
             {
               "@type": "ItemList",
-              "@id": `${SITE_URL}/${locale}#itemlist`,
+              "@id": `${homeUrl}#itemlist`,
               name: "Featured Grok Bots",
               itemListElement: items,
             },
@@ -162,7 +163,7 @@ export function buildDirectoryJsonLd(locale: Locale, botsList?: Bot[]) {
 }
 
 export function buildBotJsonLd(bot: Bot, locale: Locale) {
-  const botUrl = `${SITE_URL}/${locale}/bot/${bot.slug}`;
+  const botUrl = localeUrl(locale, `/bot/${bot.slug}`);
   const categoryName =
     bot.category.charAt(0).toUpperCase() + bot.category.slice(1);
   const localizedDescription = getLocalizedDescription(bot, locale);
@@ -213,13 +214,13 @@ export function buildBotJsonLd(bot: Bot, locale: Locale) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: `${SITE_URL}/${locale}`,
+            item: localeUrl(locale, "/"),
           },
           {
             "@type": "ListItem",
             position: 2,
             name: categoryName,
-            item: `${SITE_URL}/${locale}?category=${bot.category}`,
+            item: `${localeUrl(locale, "/")}?category=${bot.category}`,
           },
           {
             "@type": "ListItem",

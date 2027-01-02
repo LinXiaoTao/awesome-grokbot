@@ -11,7 +11,7 @@ export async function GET() {
     slug: bot.slug,
     name: bot.name,
     headline: bot.name,
-    url: `${SITE_URL}/en/bot/${bot.slug}`,
+    url: `${SITE_URL}/bot/${bot.slug}`,
     template_url: bot.xaiBotUrl || null,
     summary: bot.description,
     description: bot.longDescription || bot.description,
@@ -22,7 +22,7 @@ export async function GET() {
     source: {
       platform: "x",
       label: bot.authorHandle || `@${bot.author}`,
-      url: bot.xPostUrl || (bot.authorHandle ? `https://x.com/${bot.authorHandle.replace(/^@/, "")}` : `${SITE_URL}/en/bot/${bot.slug}`),
+      url: bot.xPostUrl || (bot.authorHandle ? `https://x.com/${bot.authorHandle.replace(/^@/, "")}` : `${SITE_URL}/bot/${bot.slug}`),
     },
     added_at: bot.createdAt ? `${bot.createdAt}T00:00:00Z` : new Date().toISOString(),
   }));

@@ -7,7 +7,7 @@ const descriptionsByLocale: Record<string, Record<string, string>> = {
 };
 
 /** Min English description length for sitemap / index eligibility. */
-export const MIN_INDEXABLE_DESCRIPTION_LENGTH = 40;
+export const MIN_INDEXABLE_DESCRIPTION_LENGTH = 100;
 
 function translatedDescription(
   slug: string,

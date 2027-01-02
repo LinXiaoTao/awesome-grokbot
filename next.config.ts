@@ -16,16 +16,21 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
   },
   async redirects() {
-    // GSC 404 export 2026-10-30 (233 URLs, scripts/seo/awsomebot-gsc-404-2026-10-30.txt):
-    // - 223 bare /bot/:slug for bots still in catalog → /en/bot/:slug
-    // - 10 retired product-lead / firstmate-the-only-bot-you-talk-to → nearest live slug
-    // - stub /bot/apps → category home
-    // Verified 2026-10-31 Asia/Shanghai: 233/233 follow to HTTP 200 on www.
-    // localeDetection stays off so Accept-Language is not negotiated and the
-    // vercel.json "/" → "/en" permanent redirect stays authoritative.
-    const locales = "en|zh|ja|ko|es|fr|de";
+    // English is served directly at "/" and "/bot/:slug" (localePrefix: "as-needed").
+    // Redirect legacy "/en" paths permanently to the root canonical URLs.
+    const locales = "zh|ja|ko|es|fr|de";
     return [
-      // Legacy list paths (not in GSC export; keep a safe fallback target)
+      {
+        source: "/en",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/en/:path*",
+        destination: "/:path*",
+        permanent: true,
+      },
+      // Legacy list paths
       {
         source: `/:locale(${locales})/bots`,
         destination: "/:locale",
@@ -33,10 +38,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/bots",
-        destination: "/en",
+        destination: "/",
         permanent: true,
       },
-      // Retired slugs → nearest live bot (keep before the generic /bot/:slug rule)
+      // Retired slugs → nearest live bot
       {
         source: `/:locale(${locales})/bot/product-lead`,
         destination: "/:locale/bot/mercury-product-lead",
@@ -44,7 +49,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/bot/product-lead",
-        destination: "/en/bot/mercury-product-lead",
+        destination: "/bot/mercury-product-lead",
         permanent: true,
       },
       {
@@ -54,7 +59,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/bot/firstmate-the-only-bot-you-talk-to",
-        destination: "/en/bot/firstmate",
+        destination: "/bot/firstmate",
         permanent: true,
       },
       // Empty-description stub (GSC + sitemap slim) → category home
@@ -65,18 +70,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/bot/apps",
-        destination: "/en?category=engineering",
-        permanent: true,
-      },
-      // Bare /bot/:slug(+/) → English canonical for live bots
-      {
-        source: "/bot/:slug",
-        destination: "/en/bot/:slug",
-        permanent: true,
-      },
-      {
-        source: "/bot/:slug/",
-        destination: "/en/bot/:slug",
+        destination: "/?category=engineering",
         permanent: true,
       },
     ];

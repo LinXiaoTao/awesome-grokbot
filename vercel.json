@@ -38,58 +38,53 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "destination": "/en",
+      "source": "/en",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/:locale(en|zh|ja|ko|es|fr|de)/bots",
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(zh|ja|ko|es|fr|de)/bots",
       "destination": "/:locale",
       "permanent": true
     },
     {
       "source": "/bots",
-      "destination": "/en",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/bot/product-lead",
-      "destination": "/en/bot/mercury-product-lead",
+      "destination": "/bot/mercury-product-lead",
       "permanent": true
     },
     {
       "source": "/bot/firstmate-the-only-bot-you-talk-to",
-      "destination": "/en/bot/firstmate",
+      "destination": "/bot/firstmate",
       "permanent": true
     },
     {
-      "source": "/:locale(en|zh|ja|ko|es|fr|de)/bot/product-lead",
+      "source": "/:locale(zh|ja|ko|es|fr|de)/bot/product-lead",
       "destination": "/:locale/bot/mercury-product-lead",
       "permanent": true
     },
     {
-      "source": "/:locale(en|zh|ja|ko|es|fr|de)/bot/firstmate-the-only-bot-you-talk-to",
+      "source": "/:locale(zh|ja|ko|es|fr|de)/bot/firstmate-the-only-bot-you-talk-to",
       "destination": "/:locale/bot/firstmate",
       "permanent": true
     },
     {
-      "source": "/:locale(en|zh|ja|ko|es|fr|de)/bot/apps",
+      "source": "/:locale(zh|ja|ko|es|fr|de)/bot/apps",
       "destination": "/:locale?category=engineering",
       "permanent": true
     },
     {
       "source": "/bot/apps",
-      "destination": "/en?category=engineering",
-      "permanent": true
-    },
-    {
-      "source": "/bot/:slug",
-      "destination": "/en/bot/:slug",
-      "permanent": true
-    },
-    {
-      "source": "/bot/:slug/",
-      "destination": "/en/bot/:slug",
+      "destination": "/?category=engineering",
       "permanent": true
     }
   ]

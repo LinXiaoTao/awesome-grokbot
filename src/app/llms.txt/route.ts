@@ -34,7 +34,7 @@ export async function GET() {
       .slice(0, 8)
       .map(
         (b) =>
-          `  - [${b.name}](${SITE_URL}/en/bot/${b.slug}): ${b.description}`,
+          `  - [${b.name}](${SITE_URL}/bot/${b.slug}): ${b.description}`,
       )
       .join("\n");
     const count =
@@ -52,7 +52,7 @@ export async function GET() {
   const fullIndex = bots
     .map(
       (b) =>
-        `- [${b.name}](${SITE_URL}/en/bot/${b.slug}) (${b.category}): ${b.description}`,
+        `- [${b.name}](${SITE_URL}/bot/${b.slug}) (${b.category}): ${b.description}`,
     )
     .join("\n");
 
@@ -66,7 +66,7 @@ Awesome Grok Bot collects verified Grok Bots built for xAI's Grok ecosystem, cov
 - Sitemap: ${SITE_URL}/sitemap.xml
 - Feed API (JSON): ${SITE_URL}/api/v1/feed.json
 - LLMs Documentation: ${SITE_URL}/llms.txt
-- Homepage: ${SITE_URL}/en
+- Homepage: ${SITE_URL}
 
 ## Categories & Counts
 ${Object.entries(categoryCounts)
@@ -83,7 +83,7 @@ ${categorySamples}
 ${fullIndex}
 
 ## How to Use
-Open any bot's x.ai template URL from the feed or detail page, or paste the system instructions into your Grok Bot setup. Detail pages live at \`${SITE_URL}/en/bot/{slug}\`.
+Open any bot's x.ai template URL from the feed or detail page, or paste the system instructions into your Grok Bot setup. Detail pages live at \`${SITE_URL}/bot/{slug}\`.
 `;
 
   return new NextResponse(content, {
