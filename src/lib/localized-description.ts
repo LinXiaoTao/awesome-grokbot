@@ -6,8 +6,13 @@ const descriptionsByLocale: Record<string, Record<string, string>> = {
   zh: zhDescriptions as Record<string, string>,
 };
 
-/** Min English description length for sitemap / index eligibility. */
-export const MIN_INDEXABLE_DESCRIPTION_LENGTH = 100;
+/**
+ * High-signal indexability threshold for non-official bots.
+ * Official bots (isOfficial) are always indexed. Non-official bots must have a
+ * substantive description (>= 310 chars) to enter the sitemap and be indexed;
+ * thinner bot pages remain browsable for users with `noindex, follow`.
+ */
+export const MIN_INDEXABLE_DESCRIPTION_LENGTH = 310;
 
 function translatedDescription(
   slug: string,
@@ -50,25 +55,25 @@ export function hasLocalizedDescription(slug: string, locale: string): boolean {
   return translatedDescription(slug, locale) !== undefined;
 }
 
-/** Empty / stub English descriptions should not solicit crawls. */
+/** Quality gate: official bots OR substantive English descriptions. */
 export function isBotIndexableContent(
-  bot: Pick<Bot, "description">,
+  bot: Pick<Bot, "description" | "isOfficial">,
 ): boolean {
+  if (bot.isOfficial) return true;
   return (bot.description?.trim().length ?? 0) >= MIN_INDEXABLE_DESCRIPTION_LENGTH;
 }
 
 /**
  * Locales worth listing in sitemap / hreflang for a bot.
- * en = source; zh = only when a Chinese description exists.
- * ja/ko/es/fr/de keep UI chrome but reuse English bodies → thin duplicates,
- * so they stay out of the sitemap (pages remain reachable + noindex).
+ * en = qualifying source bots; zh = only official bots with Chinese translation.
+ * Other locales reuse English bodies → thin duplicates, so they stay reachable + noindex.
  */
 export function getIndexableLocalesForBot(
-  bot: Pick<Bot, "slug" | "description">,
+  bot: Pick<Bot, "slug" | "description" | "isOfficial">,
 ): Locale[] {
   if (!isBotIndexableContent(bot)) return [];
   const locales: Locale[] = ["en"];
-  if (hasLocalizedDescription(bot.slug, "zh")) {
+  if (bot.isOfficial && hasLocalizedDescription(bot.slug, "zh")) {
     locales.push("zh");
   }
   return locales;
@@ -76,10 +81,10 @@ export function getIndexableLocalesForBot(
 
 /** Whether crawlers should index this locale's bot detail page. */
 export function shouldIndexBotPage(
-  bot: Pick<Bot, "slug" | "description">,
+  bot: Pick<Bot, "slug" | "description" | "isOfficial">,
   locale: string,
 ): boolean {
   if (!isBotIndexableContent(bot)) return false;
   if (locale === "en") return true;
-  return hasLocalizedDescription(bot.slug, locale);
+  return Boolean(bot.isOfficial && hasLocalizedDescription(bot.slug, locale));
 }
